@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Application Design: BookNest and Bookstore — Viony Prajogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:   #FAF7F2;
+      --blush:   #F2C4CE;
+      --lilac:   #CFC4E8;
+      --mint:    #B8DDD6;
+      --peach:   #F7D9C4;
+      --ink:     #1A1522;
+      --muted:   #6B6478;
+      --line:    rgba(26,21,34,0.10);
+      --card-bg: #FFFFFF;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 3px; }
+
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      margin-bottom: 2.5rem;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--ink); }
+
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .page-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--blush); }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .page-intro {
+      max-width: 680px; color: var(--muted);
+      font-size: 1rem; font-weight: 300; line-height: 1.85;
+      margin-bottom: 3rem;
+    }
+
+    .repo-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      font-family: var(--font-display); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: var(--ink); color: var(--cream);
+      border-radius: 100px; text-decoration: none;
+      margin-bottom: 3.5rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .repo-link:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,21,34,0.22); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--line);
+      position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,21,34,0.10); }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .project-card:nth-child(1)::before { background: var(--blush); }
+    .project-card:nth-child(2)::before { background: var(--lilac); }
+    .project-card:nth-child(3)::before { background: var(--mint); }
+    .project-card:nth-child(4)::before { background: var(--peach); }
+
+    .project-type {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .project-desc {
+      font-size: 0.875rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 1.2rem;
+    }
+    .project-highlight {
+      font-size: 0.82rem; color: var(--ink);
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .tag {
+      padding: 0.3rem 0.85rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500; color: var(--ink);
+    }
+    .tag-blush { background: var(--blush); }
+    .tag-lilac { background: var(--lilac); }
+    .tag-mint  { background: var(--mint); }
+    .tag-peach { background: var(--peach); }
+
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .project-link {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--ink); text-decoration: none;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 1px;
+    }
+    .project-link:hover { color: var(--muted); border-color: var(--muted); }
+
+    footer {
+      text-align: center; padding: 2.5rem 0 1rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* ─── web projects collection ─── */
+    .projects-grid.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+    .projects-grid.pair .project-card { display: flex; flex-direction: column; scroll-margin-top: 1.5rem; }
+    .projects-grid.pair .project-links { margin-top: auto; padding-top: 0.4rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; }
+    .card-top .project-type { margin: 0; }
+    .project-badge {
+      flex-shrink: 0; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em;
+      padding: 0.28rem 0.7rem; border-radius: 100px;
+      background: var(--cream); border: 1px solid var(--line);
+      color: var(--ink); text-decoration: none; transition: background .2s;
+    }
+    .project-badge:hover { background: var(--blush); }
+    .media { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #15131c; }
+    .media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; transition: transform .35s; }
+    .media:hover img { transform: scale(1.025); }
+    .gallery-main { margin: 0 0 0.6rem; }
+    .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+    .thumbs figure { margin: 0; }
+    .thumbs .media { border-radius: 8px; }
+    figcaption { font-size: 0.68rem; color: var(--muted); margin-top: 0.3rem; text-align: center; }
+    .gallery-main figcaption { display: none; }
+    .single { margin: 0 0 1.4rem; }
+    .single img { object-fit: contain; background: #fff; }
+    .project-sub { font-size: 0.9rem; color: var(--ink); margin: -0.2rem 0 0.35rem; line-height: 1.5; }
+    .project-context { font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; }
+    .project-desc strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 860px) {
+      .projects-grid.pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .page-wrap { padding: 2rem 1.1rem 4rem; }
+      .project-card { padding: 1.4rem; }
+      .card-top { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <a href="index.html#projects" class="back-link">&larr; Back to Portfolio</a>
+
+    <div class="page-eyebrow">Project Collection</div>
+    <h1 class="page-title">Web Application Design: BookNest and Bookstore</h1>
+    <p class="page-intro">
+      Two web projects from my web application design coursework: BookNest, a larger
+      online library built with PHP and MariaDB, and the Java Servlet bookstore that came before it.
+    </p>
+
+    <div class="projects-grid pair">
+
+      <div class="project-card" id="booknest">
+        <div class="card-top">
+          <div class="project-type">Full-Stack Web</div>
+          <a href="#bookstore" class="project-badge">Follow-up to my Bookstore project</a>
+        </div>
+        <figure class="gallery-main"><a class="media" href="static/images/projects/booknest/booknest-home.png" target="_blank" rel="noopener"><img src="static/images/projects/booknest/booknest-home.png" alt="BookNest home page" loading="lazy" onerror="this.closest('figure').remove()" /></a><figcaption>Home</figcaption></figure>
+        <div class="thumbs" aria-label="More BookNest screenshots">
+          <figure><a class="media" href="static/images/projects/booknest/booknest-reader.png" target="_blank" rel="noopener"><img src="static/images/projects/booknest/booknest-reader.png" alt="BookNest page-turning sample reader" loading="lazy" onerror="this.closest('figure').remove()" /></a><figcaption>Sample reader</figcaption></figure>
+          <figure><a class="media" href="static/images/projects/booknest/booknest-rooms.png" target="_blank" rel="noopener"><img src="static/images/projects/booknest/booknest-rooms.png" alt="BookNest study room booking" loading="lazy" onerror="this.closest('figure').remove()" /></a><figcaption>Study rooms</figcaption></figure>
+          <figure><a class="media" href="static/images/projects/booknest/booknest-account.png" target="_blank" rel="noopener"><img src="static/images/projects/booknest/booknest-account.png" alt="BookNest member account page with loans" loading="lazy" onerror="this.closest('figure').remove()" /></a><figcaption>My Account</figcaption></figure>
+          <figure><a class="media" href="static/images/projects/booknest/booknest-admin.png" target="_blank" rel="noopener"><img src="static/images/projects/booknest/booknest-admin.png" alt="BookNest admin dashboard with borrowing analytics" loading="lazy" onerror="this.closest('figure').remove()" /></a><figcaption>Admin dashboard</figcaption></figure>
+        </div>
+        <div class="project-name">BookNest</div>
+        <p class="project-sub">An online library for browsing, sampling and borrowing books</p>
+        <p class="project-context">NTU IE4727 Web Application Design · 2-person team (Mathew Owen Prajogo and me)</p>
+        <p class="project-desc">A 10-page online library. Visitors search the catalogue, see live availability and read samples in a page-turning reader. Members borrow books, join waiting lists, renew loans and book study rooms. Staff use an admin dashboard with borrowing analytics. Borrowing and room booking use database transactions so two users cannot claim the same copy or slot.</p>
+        <p class="project-desc"><strong>Enhancements:</strong> Vue 3 live search and loan panels, Node.js + Express live updates, PHPMailer reminder emails, QR code book pickup.</p>
+        <div class="project-highlight">Testing: 44/44 API tests and 74/74 browser tests passed (Vue version).</div>
+        <div class="project-tech">
+          <span class="tag tag-blush">PHP</span>
+          <span class="tag tag-blush">MariaDB</span>
+          <span class="tag tag-lilac">JavaScript</span>
+          <span class="tag tag-lilac">Vue 3</span>
+          <span class="tag tag-mint">Node.js</span>
+          <span class="tag tag-mint">Express</span>
+          <span class="tag tag-peach">Figma</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/vionyp/IE4727-F35-DG14" class="project-link" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.figma.com/design/QpgauPFqB2nNXcYPjCTONp/BookNest-Wireflow" class="project-link" target="_blank" rel="noopener">Figma Wireflow ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card" id="bookstore">
+        <div class="card-top">
+          <div class="project-type">Full-Stack Web</div>
+          <a href="#booknest" class="project-badge">Next: BookNest</a>
+        </div>
+        <figure class="single"><a class="media" href="static/images/projects/bookstore.jpeg" target="_blank" rel="noopener"><img src="static/images/projects/bookstore.jpeg" alt="Online bookstore catalogue page" loading="lazy" /></a></figure>
+        <div class="project-name">Online Bookstore (Java Servlets)</div>
+        <p class="project-desc">A classic multi-page servlet web app with no framework. Users browse and search the catalogue by title or price, view book details, manage a shopping cart, check out, and view order history; stock decreases automatically when an order is placed.</p>
+        <div class="project-tech">
+          <span class="tag tag-lilac">Java</span>
+          <span class="tag tag-lilac">Apache Tomcat</span>
+          <span class="tag tag-lilac">HTML/CSS</span>
+          <span class="tag tag-lilac">SQL</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/vionyp/bookstore-webapp" class="project-link" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>© 2026 Viony Prajogo</footer>
+  </div>
+
+</body>
+</html>

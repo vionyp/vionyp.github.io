@@ -405,6 +405,14 @@
       font-size: 0.875rem; color: var(--muted);
       line-height: 1.7; margin-bottom: 1.2rem;
     }
+    .project-results {
+      list-style: none; display: flex; flex-direction: column; gap: 0.35rem;
+      margin: -0.4rem 0 1.1rem; padding: 0.75rem 0.9rem;
+      background: var(--cream); border-left: 3px solid var(--blush); border-radius: 8px;
+      font-size: 0.8rem; color: var(--ink);
+    }
+    .project-results li::before { content: '→ '; color: var(--muted); }
+    .project-results strong { font-weight: 700; }
     .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
     .project-links { display: flex; gap: 0.75rem; }
     .project-link {
@@ -789,6 +797,7 @@
       <div class="hero-ctas">
         <a href="#projects" class="btn btn-primary">View My Work ↓</a>
         <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <a href="static/Viony_Prajogo_Resume.pdf" class="btn btn-outline" download target="_blank" rel="noopener">Download Resume ↓</a>
       </div>
     </div>
 
@@ -811,9 +820,9 @@
       <div class="reveal">
         <div class="about-text">
           <p>
-            I'm a second-year Information Engineering &amp; Media student at Nanyang Technological University (NTU), 
-            currently on exchange at NUS focusing on Innovation, Product Design &amp; Software Engineering. 
-            I'm on track for First Class Honours, with academic interests spanning both technical engineering and the design side of media and product.
+            I'm a third-year Information Engineering &amp; Media student at Nanyang Technological University (NTU), 
+            who completed an exchange at NUS (Jan–May 2026) focusing on Innovation, Product Design &amp; Software Engineering. 
+            I'm on track for Honours (Highest Distinction), with academic interests spanning both technical engineering and the design side of media and product.
           </p>
           <p>
             My work sits at the crossroads of AI systems and real-world impact — whether that's building 
@@ -850,6 +859,9 @@
             <span class="tag tag-blush">NumPy</span>
             <span class="tag tag-blush">Pandas</span>
             <span class="tag tag-blush">Scikit-Learn</span>
+            <span class="tag tag-blush">Statsmodels</span>
+            <span class="tag tag-blush">XGBoost</span>
+            <span class="tag tag-blush">LightGBM</span>
             <span class="tag tag-blush">NLP</span>
             <span class="tag tag-blush">OpenCV</span>
             <span class="tag tag-blush">Machine Learning</span>
@@ -1006,23 +1018,76 @@
     <div class="projects-grid reveal">
 
       <div class="project-card">
-        <div class="project-image-pair">
-          <img src="static/images/projects/inventorybro-help.jpg" class="clickable-img" alt="InventoryBRO command list"
-               onclick="openLightbox('static/images/projects/inventorybro-help.jpg', 'InventoryBRO — full command list')" />
-          <img src="static/images/projects/inventorybro-listitems.jpg" class="clickable-img" alt="InventoryBRO inventory listing"
-               onclick="openLightbox('static/images/projects/inventorybro-listitems.jpg', 'InventoryBRO — inventory listing with low-stock alerts')" />
-        </div>
-        <div class="project-type">Software Engineering / Team Project</div>
-        <div class="project-name">InventoryBRO</div>
-        <p class="project-desc">A Java-based inventory management system built as part of a 5-person team project, helping small businesses track stock levels, manage items, and stay on top of inventory through a fast, command-line-driven workflow with automatic low-stock alerts and category-based organisation.</p>
+          <video class="project-image" controls preload="metadata" poster="static/images/projects/rental-analysis-poster.jpg">
+              <source src="static/images/projects/rental-analysis-demo.mp4" type="video/mp4">
+          </video>
+        <div class="project-type">Data Analytics / Business Strategy</div>
+        <div class="project-name">Short-Term Rental Market Entry Analysis</div>
+        <p class="project-desc">A capstone analytics project (simulated client, Watershed Properties) evaluating short-term rental conversion potential across 244 properties. Built a linear regression model to predict occupancy from rent percentile, then used Excel Solver to optimize rent and identify 41 profitable properties worth $1.37M per year, and presented via an interactive Tableau dashboard.</p>
+        <ul class="project-results" aria-label="Results">
+          <li><strong>41</strong> of 244 properties profitable</li>
+          <li><strong>$1.37M</strong> projected revenue per year</li>
+        </ul>
         <div class="project-tech">
-          <span class="tag tag-lilac">Java</span>
-          <span class="tag tag-lilac">Gradle</span>
-          <span class="tag tag-lilac">JUnit</span>
-          <span class="tag tag-mint">NUS CS2113</span>
+          <span class="tag tag-mint">Tableau</span>
+          <span class="tag tag-mint">Excel Solver</span>
+          <span class="tag tag-mint">Regression</span>
+          <span class="tag tag-mint">MySQL</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/AY2526S2-CS2113-W09-3/tp" class="project-link" target="_blank">GitHub ↗</a>
+          <a href="https://public.tableau.com/app/profile/viony.prajogo/viz/WatershedProperties-ShortTermRentalAnalysis" class="project-link" target="_blank">Live Dashboard ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card clickable-project-card" onclick="window.location.href='data-analytics-portfolio.html'" style="cursor: pointer;">
+        <div class="project-image-pair">
+          <img src="static/images/projects/fraud-detection-thumb.png" class="clickable-img" alt="Fraud detection Power BI dashboard" />
+          <img src="static/images/projects/sentiment-analysis-thumb.png" class="clickable-img" alt="Sentiment analysis Tableau dashboard" />
+        </div>
+        <div class="project-type">Data Analytics / Machine Learning</div>
+        <div class="project-name">Data Analytics Portfolio — 4 End-to-End Projects</div>
+        <p class="project-desc">A collection of four full-cycle data analytics projects spanning classification, time series forecasting, NLP, and clustering: fraud detection on 285K credit card transactions (Random Forest vs Logistic Regression), Walmart weekly sales forecasting (Holt-Winters vs seasonal-naive baseline), IMDb review sentiment classification (TF-IDF + Logistic Regression, 89.2% accuracy), and mall customer segmentation (K-Means). Each covers EDA, feature engineering, and model evaluation, backed by interactive dashboards in Power BI and Tableau.</p>
+        <ul class="project-results" aria-label="Results">
+          <li>Fraud: <strong>92%</strong> precision, <strong>95%</strong> ROC-AUC</li>
+          <li>Walmart: simple baseline won, MAE <strong>1.25M</strong> vs 1.83M</li>
+          <li>Sentiment: <strong>89.2%</strong> accuracy</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag tag-blush">Python</span>
+          <span class="tag tag-blush">Scikit-learn</span>
+          <span class="tag tag-blush">Pandas</span>
+          <span class="tag tag-blush">Statsmodels</span>
+          <span class="tag tag-mint">Power BI</span>
+          <span class="tag tag-mint">Tableau</span>
+        </div>
+        <div class="project-links">
+          <span class="project-link">View All 4 Projects ↗</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image-pair">
+          <img src="static/images/projects/house-price-feature-importance.jpg" class="clickable-img" alt="LightGBM feature importance chart"
+               onclick="openLightbox('static/images/projects/house-price-feature-importance.jpg', 'LightGBM Feature Importance — top 10 predictive features')" />
+          <img src="static/images/projects/house-price-cv-results.jpg" class="clickable-img" alt="Cross-validation results table"
+               onclick="openLightbox('static/images/projects/house-price-cv-results.jpg', '5-Fold Cross-Validation — model comparison')" />
+        </div>
+        <div class="project-type">Data Science / ML</div>
+        <div class="project-name">House Price Prediction</div>
+        <p class="project-desc">Full-cycle data science project on Kaggle — from EDA and feature engineering to model selection. Benchmarked Linear Regression, XGBoost, HistGradientBoosting, and LightGBM with 5-fold cross-validation and hyperparameter tuning; LightGBM came out on top with an R² of 0.92.</p>
+        <ul class="project-results" aria-label="Results">
+          <li>LightGBM <strong>R² 0.92</strong> (5-fold CV)</li>
+          <li>Best of 4 models benchmarked</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag tag-blush">Python</span>
+          <span class="tag tag-blush">LightGBM</span>
+          <span class="tag tag-blush">XGBoost</span>
+          <span class="tag tag-blush">Scikit-Learn</span>
+          <span class="tag tag-mint">Kaggle</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/vionyp/house-price-prediction" class="project-link" target="_blank">GitHub ↗</a>
         </div>
       </div>
 
@@ -1045,40 +1110,41 @@
 
       <div class="project-card">
         <div class="project-image-pair">
-          <img src="static/images/projects/house-price-feature-importance.jpg" class="clickable-img" alt="LightGBM feature importance chart"
-               onclick="openLightbox('static/images/projects/house-price-feature-importance.jpg', 'LightGBM Feature Importance — top 10 predictive features')" />
-          <img src="static/images/projects/house-price-cv-results.jpg" class="clickable-img" alt="Cross-validation results table"
-               onclick="openLightbox('static/images/projects/house-price-cv-results.jpg', '5-Fold Cross-Validation — model comparison')" />
+          <img src="static/images/projects/inventorybro-help.jpg" class="clickable-img" alt="InventoryBRO command list"
+               onclick="openLightbox('static/images/projects/inventorybro-help.jpg', 'InventoryBRO — full command list')" />
+          <img src="static/images/projects/inventorybro-listitems.jpg" class="clickable-img" alt="InventoryBRO inventory listing"
+               onclick="openLightbox('static/images/projects/inventorybro-listitems.jpg', 'InventoryBRO — inventory listing with low-stock alerts')" />
         </div>
-        <div class="project-type">Data Science / ML</div>
-        <div class="project-name">House Price Prediction</div>
-        <p class="project-desc">Full-cycle data science project on Kaggle — from EDA and feature engineering to model selection. Benchmarked Linear Regression, XGBoost, HistGradientBoosting, and LightGBM with 5-fold cross-validation and hyperparameter tuning; LightGBM came out on top with an R² of 0.92.</p>
+        <div class="project-type">Software Engineering / Team Project</div>
+        <div class="project-name">InventoryBRO</div>
+        <p class="project-desc">A Java-based inventory management system built as part of a 5-person team project, helping small businesses track stock levels, manage items, and stay on top of inventory through a fast, command-line-driven workflow with automatic low-stock alerts and category-based organisation.</p>
         <div class="project-tech">
-          <span class="tag tag-blush">Python</span>
-          <span class="tag tag-blush">LightGBM</span>
-          <span class="tag tag-blush">XGBoost</span>
-          <span class="tag tag-blush">Scikit-Learn</span>
-          <span class="tag tag-mint">Kaggle</span>
+          <span class="tag tag-lilac">Java</span>
+          <span class="tag tag-lilac">Gradle</span>
+          <span class="tag tag-lilac">JUnit</span>
+          <span class="tag tag-mint">NUS CS2113</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/vionyp/house-price-prediction" class="project-link" target="_blank">GitHub ↗</a>
+          <a href="https://github.com/AY2526S2-CS2113-W09-3/tp" class="project-link" target="_blank">GitHub ↗</a>
         </div>
       </div>
 
-      <div class="project-card">
-        <img src="static/images/projects/bookstore.jpeg" class="project-image clickable-img" alt="Bookstore web app home page"
-             onclick="openLightbox('static/images/projects/bookstore.jpeg', 'Full-Stack Bookstore Web App — catalogue page')" />
+      <div class="project-card clickable-project-card" onclick="window.location.href='web-projects.html'" style="cursor: pointer;">
+        <img src="static/images/projects/booknest/booknest-home.png" class="project-image" alt="BookNest online library home page" loading="lazy"
+             onerror="this.onerror=null; this.src='static/images/projects/bookstore.jpeg'; this.alt='Online bookstore catalogue page';" />
         <div class="project-type">Full-Stack Web</div>
-        <div class="project-name">Full-Stack Bookstore Web App</div>
-        <p class="project-desc">A dynamic web application built with Java Servlets and Apache Tomcat, featuring robust back-end inventory management, secure user transactions, and modular design patterns.</p>
+        <div class="project-name">Web Application Design: BookNest and Bookstore</div>
+        <p class="project-desc">Two web projects from my web application design coursework: BookNest, a larger online library built with PHP and MariaDB, and the Java Servlet bookstore that came before it.</p>
         <div class="project-tech">
-          <span class="tag tag-lilac">Java</span>
-          <span class="tag tag-lilac">Apache Tomcat</span>
-          <span class="tag tag-lilac">HTML/CSS</span>
-          <span class="tag tag-lilac">SQL</span>
+          <span class="tag tag-blush">PHP</span>
+          <span class="tag tag-blush">MariaDB</span>
+          <span class="tag tag-lilac">Vue 3</span>
+          <span class="tag tag-mint">Node.js</span>
+          <span class="tag tag-lilac">Java Servlets</span>
+          <span class="tag tag-lilac">MySQL</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/vionyp/bookstore-webapp" class="project-link" target="_blank">GitHub ↗</a>
+          <span class="project-link">View both projects ↗</span>
         </div>
       </div>
 
@@ -1097,45 +1163,6 @@
         </div>
         <div class="project-links">
           <span class="project-link" style="cursor:default; opacity:0.6;">Project file too large to host — see demo above</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-          <video class="project-image" controls preload="metadata" poster="static/images/projects/rental-analysis-poster.jpg">
-              <source src="static/images/projects/rental-analysis-demo.mp4" type="video/mp4">
-          </video>
-        <div class="project-type">Data Analytics / Business Strategy</div>
-        <div class="project-name">Short-Term Rental Market Entry Analysis</div>
-        <p class="project-desc">A capstone analytics project (simulated client, Watershed Properties) evaluating short-term rental conversion potential across 244 properties. Built a linear regression model to predict occupancy from rent percentile, then used Excel Solver to optimize rent and identify 41 profitable properties worth $1.37M in year, and presented via an interactive Tableau dashboard.</p>
-        <div class="project-tech">
-          <span class="tag tag-mint">Tableau</span>
-          <span class="tag tag-mint">Excel Solver</span>
-          <span class="tag tag-mint">Regression</span>
-          <span class="tag tag-mint">MySQL</span>
-        </div>
-        <div class="project-links">
-          <a href="https://public.tableau.com/app/profile/viony.prajogo/viz/WatershedProperties-ShortTermRentalAnalysis" class="project-link" target="_blank">Live Dashboard ↗</a>
-        </div>
-      </div>
-
-      <div class="project-card clickable-project-card" onclick="window.location.href='data-analytics-portfolio.html'" style="cursor: pointer;">
-        <div class="project-image-pair">
-          <img src="static/images/projects/fraud-detection-thumb.png" class="clickable-img" alt="Fraud detection Power BI dashboard" />
-          <img src="static/images/projects/sentiment-analysis-thumb.png" class="clickable-img" alt="Sentiment analysis Tableau dashboard" />
-        </div>
-        <div class="project-type">Data Analytics / Machine Learning</div>
-        <div class="project-name">Data Analytics Portfolio — 4 End-to-End Projects</div>
-        <p class="project-desc">A collection of four full-cycle data analytics projects spanning classification, time series forecasting, NLP, and clustering: fraud detection on 285K credit card transactions (Random Forest vs Logistic Regression), Walmart weekly sales forecasting (Holt-Winters vs seasonal-naive baseline), IMDb review sentiment classification (TF-IDF + Logistic Regression, 89.2% accuracy), and mall customer segmentation (K-Means). Each covers EDA, feature engineering, and model evaluation, backed by interactive dashboards in Power BI and Tableau.</p>
-        <div class="project-tech">
-          <span class="tag tag-blush">Python</span>
-          <span class="tag tag-blush">Scikit-learn</span>
-          <span class="tag tag-blush">Pandas</span>
-          <span class="tag tag-blush">Statsmodels</span>
-          <span class="tag tag-mint">Power BI</span>
-          <span class="tag tag-mint">Tableau</span>
-        </div>
-        <div class="project-links">
-          <span class="project-link">View All 4 Projects ↗</span>
         </div>
       </div>
 
