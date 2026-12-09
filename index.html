@@ -626,7 +626,7 @@
       html { scroll-behavior: auto; }
     }
 
-    /* ─── STUDIO (squeezable face + hand control + jelly mango) ─── */
+    /* ─── STUDIO (squeezable face + hand control) ─── */
     #studio {
       position: relative;
       background: #0B0910;
@@ -724,34 +724,12 @@
       pointer-events: none;
     }
 
-    .st-mango {
-      position: absolute; z-index: 4; right: 4rem; bottom: 2.5rem;
-      width: clamp(210px, 19vw, 290px); aspect-ratio: 4 / 3;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      overflow: hidden; touch-action: pan-y;
-    }
-    .st-mango canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .st-mango-top {
-      position: absolute; z-index: 1; left: 10px; right: 10px; top: 10px;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-      font-size: 0.74rem; color: rgba(255,255,255,0.75);
-    }
-    .st-ib {
-      pointer-events: auto; width: 32px; height: 32px; display: grid; place-items: center;
-      border: none; border-radius: 50%; background: rgba(255,255,255,0.12); color: #fff; cursor: pointer;
-    }
-    .st-ib:hover { background: rgba(255,255,255,0.22); }
-    .st-ib svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     #studio :focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; }
 
     @media (max-width: 900px) {
       #studio { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; gap: 1.5rem; min-height: 0; }
       .st-right { height: min(115vw, 560px); }
       .st-cam { width: min(100%, 320px); resize: none; }
-      .st-mango { position: relative; right: auto; bottom: auto; justify-self: center; width: min(72vw, 300px); }
     }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -877,8 +855,14 @@
             <span class="tag tag-lilac">C#</span>
             <span class="tag tag-lilac">SQL</span>
             <span class="tag tag-lilac">MySQL</span>
+            <span class="tag tag-lilac">PHP</span>
+            <span class="tag tag-lilac">JavaScript</span>
             <span class="tag tag-lilac">HTML/CSS</span>
+            <span class="tag tag-lilac">Vue 3</span>
+            <span class="tag tag-lilac">Node.js</span>
             <span class="tag tag-lilac">Apache Tomcat</span>
+            <span class="tag tag-lilac">JUnit</span>
+            <span class="tag tag-lilac">Gradle</span>
             <span class="tag tag-lilac">Unity</span>
           </div>
         </div>
@@ -905,7 +889,7 @@
     </div>
   </section>
 
-  <!-- STUDIO: squeezable face, hand control, jelly mango -->
+  <!-- STUDIO: squeezable face, hand control -->
   <section id="studio" aria-label="Interactive studio">
     <div class="st-left">
       <p class="st-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 16 8 8 16 0 8z"/></svg>Data &amp; Computer Vision <i>Engineering</i></p>
@@ -933,12 +917,6 @@
       <p class="st-hint" id="stHint">Drag or tap my face</p>
     </div>
 
-    <div class="st-mango" id="stMango" aria-label="Jelly mango slice. Drag to stretch it.">
-      <canvas id="stMangoC"></canvas>
-      <div class="st-mango-top"><span>Squeeze the mango</span>
-        <button type="button" class="st-ib" id="stMangoReset" aria-label="Reset mango"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
-      </div>
-    </div>
   </section>
 
   <!-- EXPERIENCE -->
@@ -1442,192 +1420,6 @@
     acc += dt; let n = 0; while (acc >= HSTEP && n < 10) { step(HSTEP); acc -= HSTEP; n++; } if (n === 10) acc = 0;
     shade(); renderer.render(scene, cam);
     let e = 0; for (let i = 0; i < NV; i++) e = Math.max(e, Math.abs(vx[i]), Math.abs(vy[i]), Math.abs(px[i] - rx[i]), Math.abs(py[i] - ry[i]));
-    if (!grabbing && e < 2e-4) awake = false;
-  }
-  requestAnimationFrame(frame);
-  </script>
-
-  <script type="module">
-  /* Jelly mango slice: volumetric lattice soft body with free-form deformation */
-  import * as THREE from 'three';
-  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-  const box = document.getElementById('stMango'), canvas = document.getElementById('stMangoC');
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); if (!renderer.getContext()) throw 0; }
-  catch (e) { box.hidden = true; throw e; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
-  const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  const camera = new THREE.PerspectiveCamera(30, 4 / 3, 0.1, 60);
-  camera.position.set(0, 2.9, 6.6); camera.lookAt(0, 0, 0);
-  const key = new THREE.DirectionalLight(0xfff1dc, 1.5); key.position.set(-3, 5, 3); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffe0b0, 0.8); rim.position.set(3, 2, -4); scene.add(rim);
-
-  const HALF = 0.23, EDGE = 0.13, SKIN = 0.035, BX = 1.45, BZ = 1.1;
-  function outline(t) {
-    const x = 1.28 * Math.cos(t) * (1 + 0.035 * Math.sin(t));
-    const z = 0.86 * Math.sin(t) * (1 + 0.12 * Math.cos(t)) + 0.06 * Math.cos(t) ** 2 - 0.03;
-    return [x, z];
-  }
-  function buildSlab() {
-    const NT = 96, prof = [], NF = 12;
-    for (let i = 0; i <= NF; i++) prof.push({ face: 1, f: i / NF });
-    for (let i = 1; i <= 8; i++) prof.push({ arc: Math.PI / 2 * (1 - i / 8), s: 1 });
-    prof.push({ side: 1 });
-    for (let i = 0; i < 8; i++) prof.push({ arc: -Math.PI / 2 * (i / 8), s: -1 });
-    prof.push({ arc: -Math.PI / 2, s: -1 });
-    for (let i = NF; i >= 0; i--) prof.push({ face: -1, f: i / NF });
-    const NP = prof.length, pos = new Float32Array(NT * NP * 3), uv = new Float32Array(NT * NP * 2);
-    for (let j = 0; j < NT; j++) {
-      const [ox, oz] = outline(j / NT * Math.PI * 2), L = Math.hypot(ox, oz);
-      for (let k = 0; k < NP; k++) {
-        const p = prof[k]; let inset, y;
-        if (p.face !== undefined) { const f = 1 - (1 - p.f) ** 1.35; inset = L - (L - EDGE) * f; y = p.face * (HALF + 0.035 * (1 - f * f)); }
-        else if (p.side !== undefined) { inset = 0; y = 0; }
-        else { const a = p.arc; inset = EDGE * (1 - Math.cos(a)); y = Math.sign(a || p.s) * (HALF - EDGE) + EDGE * Math.sin(a); }
-        const s = Math.max(0, 1 - inset / L), v = j * NP + k;
-        pos[v * 3] = ox * s; pos[v * 3 + 1] = y; pos[v * 3 + 2] = oz * s;
-        uv[v * 2] = ox * s / (2 * BX) + 0.5; uv[v * 2 + 1] = oz * s / (2 * BZ) + 0.5;
-      }
-    }
-    const idx = [];
-    for (let j = 0; j < NT; j++) { const j2 = (j + 1) % NT; for (let k = 0; k < NP - 1; k++) { const a = j * NP + k, b = j2 * NP + k, c = j2 * NP + k + 1, d = j * NP + k + 1; idx.push(a, b, d, b, c, d); } }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    g.setIndex(idx); g.computeVertexNormals(); return g;
-  }
-  function fleshTexture() {
-    const TW = 1024, TH = Math.round(1024 * BZ / BX), cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
-    const g = cv.getContext('2d'), tx = (x, z) => [(x / (2 * BX) + 0.5) * TW, (z / (2 * BZ) + 0.5) * TH], cx = TW / 2, cy = TH / 2;
-    const trace = inset => { g.beginPath(); for (let i = 0; i <= 200; i++) { const [x, z] = outline(i / 200 * Math.PI * 2), L = Math.hypot(x, z), s = 1 - inset / L, [u, v] = tx(x * s, z * s); i ? g.lineTo(u, v) : g.moveTo(u, v); } g.closePath(); };
-    let skin;
-    if (g.createConicGradient) { skin = g.createConicGradient(0, cx, cy); [[0, '#5F8A22'], [.18, '#9FA52E'], [.34, '#E07A26'], [.5, '#C5352A'], [.68, '#B8302C'], [.84, '#D9752A'], [.94, '#7E9A2A'], [1, '#5F8A22']].forEach(([o, c]) => skin.addColorStop(o, c)); }
-    else { skin = '#C5532A'; }
-    g.fillStyle = skin; g.fillRect(0, 0, TW, TH);
-    let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-    g.fillStyle = 'rgba(255,236,170,.35)'; for (let i = 0; i < 900; i++) { g.beginPath(); g.arc(rnd() * TW, rnd() * TH, 0.8 + rnd() * 1.6, 0, 7); g.fill(); }
-    g.save(); trace(SKIN); g.clip();
-    g.save(); g.translate(cx, cy); g.scale(1, 0.72);
-    const fl = g.createRadialGradient(0, 0, 30, 0, 0, TW * 0.47);
-    fl.addColorStop(0, '#D95F05'); fl.addColorStop(.4, '#EA7A08'); fl.addColorStop(.8, '#F5960E'); fl.addColorStop(1, '#FAAE22');
-    g.fillStyle = fl; g.fillRect(-TW, -TH * 2, TW * 2, TH * 4); g.restore();
-    const pa = 0.6 / (2 * BX) * TW, pb = 0.2 / (2 * BZ) * TH; g.lineCap = 'round';
-    for (let i = 0; i < 520; i++) {
-      const a = rnd() * Math.PI * 2, r0 = 1 + rnd() * 0.1, len = 40 + rnd() * 260, ex = Math.cos(a) * pa * r0, ey = Math.sin(a) * pb * r0, nx = Math.cos(a) / pa, ny = Math.sin(a) / pb, nl = Math.hypot(nx, ny);
-      g.strokeStyle = rnd() < .5 ? 'rgba(196,92,8,.10)' : 'rgba(255,224,130,.14)'; g.lineWidth = 1 + rnd() * 1.6;
-      g.beginPath(); g.moveTo(cx + ex, cy + ey); g.lineTo(cx + ex + nx / nl * len, cy + ey + ny / nl * len); g.stroke();
-    }
-    g.lineWidth = 12; g.strokeStyle = 'rgba(255,190,60,.45)'; trace(SKIN + 0.05); g.stroke();
-    g.fillStyle = '#E9C47C'; g.beginPath(); g.ellipse(cx, cy, pa * 1.05, pb * 1.12, 0, 0, 7); g.fill();
-    for (let i = 0; i < 700; i++) { const a = rnd() * Math.PI * 2, len = 6 + rnd() * 22, ex = Math.cos(a) * pa * 1.05, ey = Math.sin(a) * pb * 1.12; g.strokeStyle = 'rgba(214,140,40,.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx + ex, cy + ey); g.lineTo(cx + ex * (1 + len / pa), cy + ey * (1 + len / pa)); g.stroke(); }
-    g.restore();
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; return t;
-  }
-  const group = new THREE.Group(); scene.add(group);
-  const slabGeo = buildSlab(), flesh = fleshTexture();
-  const slab = new THREE.Mesh(slabGeo, new THREE.MeshPhysicalMaterial({ map: flesh, emissiveMap: flesh, emissive: 0x5a2400, emissiveIntensity: 0.22, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.07, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffd08a'), specularIntensity: 0.7 }));
-  group.add(slab);
-  const stoneGeo = new THREE.SphereGeometry(1, 48, 20); stoneGeo.scale(0.56, HALF + 0.055, 0.185);
-  const stone = new THREE.Mesh(stoneGeo, new THREE.MeshPhysicalMaterial({ color: '#EDD199', roughness: 0.5, clearcoat: 0.7, clearcoatRoughness: 0.2 }));
-  group.add(stone);
-  const BASE_RX = 0.32, BASE_RY = -0.38; group.rotation.set(BASE_RX, BASE_RY, 0);
-  const shCv = document.createElement('canvas'); shCv.width = shCv.height = 128;
-  { const g = shCv.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shCv), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
-
-  const NX = 8, NY = 3, NZ = 6, MIN = [-1.45, -0.34, -1.1], MAX = [1.45, 0.34, 1.1];
-  const N = NX * NY * NZ, rest = new Float32Array(N * 3), pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), force = new Float32Array(N * 3), disp = new Float32Array(N * 3);
-  const id = (i, j, k) => (k * NY + j) * NX + i;
-  for (let k = 0; k < NZ; k++) for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const n = id(i, j, k) * 3; rest[n] = MIN[0] + (MAX[0] - MIN[0]) * i / (NX - 1); rest[n + 1] = MIN[1] + (MAX[1] - MIN[1]) * j / (NY - 1); rest[n + 2] = MIN[2] + (MAX[2] - MIN[2]) * k / (NZ - 1); }
-  pos.set(rest);
-  const sp = [], dirs = [];
-  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) if (a > 0 || (a === 0 && b > 0) || (a === 0 && b === 0 && c > 0)) dirs.push([a, b, c]);
-  dirs.push([2, 0, 0], [0, 2, 0], [0, 0, 2]);
-  for (let k = 0; k < NZ; k++) for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) for (const [a, b, c] of dirs) {
-    const i2 = i + a, j2 = j + b, k2 = k + c; if (i2 < 0 || j2 < 0 || k2 < 0 || i2 >= NX || j2 >= NY || k2 >= NZ) continue;
-    const p = id(i, j, k), q = id(i2, j2, k2); sp.push(p, q, Math.hypot(rest[p * 3] - rest[q * 3], rest[p * 3 + 1] - rest[q * 3 + 1], rest[p * 3 + 2] - rest[q * 3 + 2]));
-  }
-  const S = sp.length / 3, KS = 1500, CS = 10, TETHER = 58, DAMP = 1.15, GK = 900;
-  const gw = new Float32Array(N), gStart = new Float32Array(N * 3), gDelta = new THREE.Vector3(); let grabbing = false;
-  function simulate(h) {
-    force.fill(0);
-    for (let s = 0; s < S; s++) {
-      const p = sp[s * 3] * 3, q = sp[s * 3 + 1] * 3, L0 = sp[s * 3 + 2];
-      const dx = pos[q] - pos[p], dy = pos[q + 1] - pos[p + 1], dz = pos[q + 2] - pos[p + 2], L = Math.hypot(dx, dy, dz) || 1e-6, ux = dx / L, uy = dy / L, uz = dz / L;
-      const F = KS * (L - L0) + CS * ((vel[q] - vel[p]) * ux + (vel[q + 1] - vel[p + 1]) * uy + (vel[q + 2] - vel[p + 2]) * uz);
-      force[p] += F * ux; force[p + 1] += F * uy; force[p + 2] += F * uz; force[q] -= F * ux; force[q + 1] -= F * uy; force[q + 2] -= F * uz;
-    }
-    for (let n = 0; n < N; n++) { const o = n * 3; for (let a = 0; a < 3; a++) {
-      let F = force[o + a] + TETHER * (rest[o + a] - pos[o + a]) - DAMP * vel[o + a];
-      if (grabbing && gw[n] > 0) F += GK * gw[n] * (gStart[o + a] + gDelta.getComponent(a) * gw[n] - pos[o + a]) - 8 * gw[n] * vel[o + a];
-      vel[o + a] += F * h; pos[o + a] += vel[o + a] * h; } }
-  }
-  const binds = [slabGeo, stoneGeo].map(geo => {
-    const Pa = geo.attributes.position.array, n = Pa.length / 3, I = new Uint16Array(n * 8), Wt = new Float32Array(n * 8), dim = [NX, NY, NZ];
-    for (let v = 0; v < n; v++) {
-      const g = [0, 1, 2].map(a => Math.min(Math.max((Pa[v * 3 + a] - MIN[a]) / (MAX[a] - MIN[a]), 0), 1) * (dim[a] - 1));
-      const c = g.map((x, a) => Math.min(Math.floor(x), dim[a] - 2)), t = g.map((x, a) => x - c[a]); let q = 0;
-      for (let dk = 0; dk < 2; dk++) for (let dj = 0; dj < 2; dj++) for (let di = 0; di < 2; di++) { I[v * 8 + q] = id(c[0] + di, c[1] + dj, c[2] + dk); Wt[v * 8 + q] = (di ? t[0] : 1 - t[0]) * (dj ? t[1] : 1 - t[1]) * (dk ? t[2] : 1 - t[2]); q++; }
-    }
-    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2.5);
-    return { geo, base: Pa.slice(), I, Wt, n };
-  });
-  function deform() {
-    for (let i = 0; i < N * 3; i++) disp[i] = pos[i] - rest[i];
-    for (const b of binds) { const Pa = b.geo.attributes.position.array;
-      for (let v = 0; v < b.n; v++) { let x = 0, y = 0, z = 0; for (let m = 0; m < 8; m++) { const w = b.Wt[v * 8 + m]; if (!w) continue; const o = b.I[v * 8 + m] * 3; x += w * disp[o]; y += w * disp[o + 1]; z += w * disp[o + 2]; }
-        Pa[v * 3] = b.base[v * 3] + x; Pa[v * 3 + 1] = b.base[v * 3 + 1] + y; Pa[v * 3 + 2] = b.base[v * 3 + 2] + z; }
-      b.geo.attributes.position.needsUpdate = true; b.geo.computeVertexNormals(); }
-  }
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), tmp = new THREE.Vector3(), hitL = new THREE.Vector3(), camDir = new THREE.Vector3();
-  let mode = null, awake = true, down = 0, moved = 0, lx = 0, ly = 0, hitN = new THREE.Vector3(0, 1, 0);
-  const setNdc = (x, y) => { const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); };
-  const pick = (x, y) => { setNdc(x, y); return ray.intersectObjects([slab, stone], false)[0]; };
-  canvas.addEventListener('pointerdown', e => {
-    const hit = pick(e.clientX, e.clientY); if (!hit) return;
-    mode = 'grab'; grabbing = true; awake = true; down = performance.now(); moved = 0; lx = e.clientX; ly = e.clientY;
-    hitL.copy(group.worldToLocal(hit.point.clone())); if (hit.face) hitN.copy(hit.face.normal);
-    camera.getWorldDirection(camDir); plane.setFromNormalAndCoplanarPoint(camDir, hit.point); gStart.set(pos); gDelta.set(0, 0, 0);
-    let mx = 0; for (let n = 0; n < N; n++) { const o = n * 3, d2 = (pos[o] - hitL.x) ** 2 + (pos[o + 1] - hitL.y) ** 2 + (pos[o + 2] - hitL.z) ** 2; gw[n] = Math.exp(-d2 / 0.5); if (gw[n] < 0.03) gw[n] = 0; mx = Math.max(mx, gw[n]); }
-    for (let n = 0; n < N; n++) gw[n] /= mx || 1;
-    canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (mode === 'grab') {
-      moved += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly); lx = e.clientX; ly = e.clientY;
-      setNdc(e.clientX, e.clientY); if (!ray.ray.intersectPlane(plane, tmp)) return;
-      group.worldToLocal(tmp); tmp.sub(hitL); const L = tmp.length(), M = 0.85; if (L > 1e-5) tmp.multiplyScalar(M * Math.tanh(L / M) / L); gDelta.copy(tmp);
-    } else if (e.pointerType === 'mouse') canvas.style.cursor = pick(e.clientX, e.clientY) ? 'grab' : '';
-  });
-  const up = () => {
-    if (mode !== 'grab') return; grabbing = false;
-    if (moved < 6 && performance.now() - down < 300) for (let n = 0; n < N; n++) if (gw[n]) { const o = n * 3; vel[o] -= hitN.x * 3 * gw[n]; vel[o + 1] -= hitN.y * 3 * gw[n]; vel[o + 2] -= hitN.z * 3 * gw[n]; }
-    gw.fill(0); mode = null; canvas.style.cursor = 'grab';
-  };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length === 1 && pick(t.clientX, t.clientY)) e.preventDefault(); }, { passive: false });
-  document.getElementById('stMangoReset').addEventListener('click', () => { grabbing = false; mode = null; gw.fill(0); pos.set(rest); vel.fill(0); awake = true; });
-
-  function layout() {
-    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const visW = 2 * camera.position.length() * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
-    const s = visW * 0.62 / 2.9; group.scale.setScalar(s); group.position.set(0, -0.15, 0);
-    shadow.position.set(0, -0.15 - 0.62 * s, 0.1); shadow.scale.setScalar(s); awake = true;
-  }
-  const roM = new ResizeObserver(layout); roM.observe(box); layout();
-  let visible = true; const ioM = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); ioM.observe(box);
-  const HS = 1 / 240; let acc = 0, last = performance.now();
-  function frame(now) {
-    requestAnimationFrame(frame);
-    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
-    if (!visible || !awake) return;
-    acc += dt; let n = 0; while (acc >= HS && n < 10) { simulate(HS); acc -= HS; n++; } if (n === 10) acc = 0;
-    deform(); renderer.render(scene, camera);
-    let e = 0; for (let i = 0; i < N * 3; i++) e = Math.max(e, Math.abs(vel[i]), Math.abs(pos[i] - rest[i]));
     if (!grabbing && e < 2e-4) awake = false;
   }
   requestAnimationFrame(frame);
